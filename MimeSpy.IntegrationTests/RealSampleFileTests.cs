@@ -92,6 +92,22 @@ public class RealSampleFileTests
     }
 
     [Fact]
+    public void Investigate_StrictXlsx_IsSpreadsheetNotWordDocument_Regression()
+    {
+        // A Strict-schema .xlsx: its container resolves to fmt/1828 (XLSX Strict OOXML
+        // Spreadsheet), the correct PUID. PRONOM, though, ships fmt/1828 with the DOCX
+        // MIME of fmt/1827 - the entry directly above it in the DROID file - so without
+        // the mimespy-mime-types.xml correction this reports a Word document. Guards the
+        // whole chain: container resolution to fmt/1828 and the MIME override on it.
+        var bytes = ReadFixture("sample.strict.xlsx");
+
+        var result = _sut.Investigate(bytes);
+
+        Assert.Equal("fmt/1828", result[0].Puid);
+        Assert.Equal("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", result[0].MimeType);
+    }
+
+    [Fact]
     public void Investigate_RealOtfFile_IsNotIdentified_KnownGap()
     {
         // A known gap, not an oversight: PRONOM's current DROID table (version

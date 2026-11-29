@@ -41,6 +41,7 @@ needs. Each fixture below was fetched once (via the GitHub API's
 | sample.rtf | `tika-parsers/.../tika-parser-microsoft-module/.../test-documents/testRTF.rtf` |
 | sample.docx | `tika-parsers/.../tika-parser-microsoft-module/.../test-documents/testWORD.docx` |
 | sample.xlsx | `tika-parsers/.../tika-parser-microsoft-module/.../test-documents/testEXCEL.xlsx` |
+| sample.strict.xlsx | `tika-parsers/.../tika-parser-microsoft-module/.../test-documents/testEXCEL.strict.xlsx` (Strict OOXML variant; regression for fmt/1828's corrected MIME) |
 | sample.pptx | `tika-parsers/.../tika-parser-microsoft-module/.../test-documents/testPPT.pptx` |
 | sample.odt | `tika-parsers/.../tika-parser-miscoffice-module/.../test-documents/testFooter.odt` |
 | sample.ods | `tika-parsers/.../tika-parser-miscoffice-module/.../test-documents/testFooter.ods` |

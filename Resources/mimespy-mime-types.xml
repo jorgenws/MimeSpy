@@ -22,16 +22,26 @@
   <Format Puid="fmt/357" Name="3GPP Audio/Video File" PronomMimeTypes="audio/3gpp, video/3gpp" MimeTypes="video/3gpp, audio/3gpp"
           Reason="A .3gp file is usually video, and video/3gpp is the conventional type for it." />
 
+  <!-- Office documents. PRONOM's own copy-paste error, not a missing type: the override
+       below corrects it, and the SequenceEqual check re-verifies it on every load, so it
+       self-heals if PRONOM ever fixes it upstream. -->
+  <Format Puid="fmt/1828" Name="XLSX Strict OOXML Spreadsheet"
+          PronomMimeTypes="application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          MimeTypes="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          Reason="PRONOM gives fmt/1828 (XLSX Strict) the wordprocessingml.document MIME of fmt/1827 (DOCX Strict), the entry directly above it in the DROID file - a copy-paste slip. A strict .xlsx is a spreadsheet; its own [Content_Types].xml declares spreadsheetml.sheet.main+xml." />
+
   <!-- Archives and disk images -->
   <Format Puid="fmt/484" Name="7Zip format" PronomMimeTypes="" MimeTypes="application/x-7z-compressed" />
   <Format Puid="fmt/1098" Name="XZ File Format" PronomMimeTypes="" MimeTypes="application/x-xz" />
   <Format Puid="fmt/468" Name="ISO 9660 Disk Image File" PronomMimeTypes="" MimeTypes="application/x-iso9660-image" />
+  <Format Puid="fmt/635" Name="CPIO" PronomMimeTypes="" MimeTypes="application/x-cpio" />
 
   <!-- Images -->
   <Format Puid="fmt/2062" Name="AV1 Image File Format" PronomMimeTypes="" MimeTypes="image/avif" />
   <Format Puid="fmt/413" Name="Scalable Vector Graphics Tiny 1.2" PronomMimeTypes="" MimeTypes="image/svg+xml" />
   <Format Puid="x-fmt/367" Name="Truevision TGA Bitmap 1.0" PronomMimeTypes="" MimeTypes="image/x-tga" />
   <Format Puid="fmt/402" Name="Truevision TGA Bitmap 2.0" PronomMimeTypes="" MimeTypes="image/x-tga" />
+  <Format Puid="fmt/687" Name="Better Portable Graphics" PronomMimeTypes="" MimeTypes="image/bpg" />
 
   <!-- Audio and video -->
   <Format Puid="fmt/569" Name="Matroska" PronomMimeTypes="" MimeTypes="video/x-matroska, audio/x-matroska" />
@@ -42,6 +52,32 @@
   <Format Puid="fmt/585" Name="MPEG-2 Transport Stream" PronomMimeTypes="" MimeTypes="video/mp2t" />
   <Format Puid="fmt/1055" Name="M2TS" PronomMimeTypes="" MimeTypes="video/mp2t" />
   <Format Puid="fmt/441" Name="Windows Media Video 9 Advanced Profile" PronomMimeTypes="" MimeTypes="video/x-ms-wmv" />
+
+  <!-- Subtitles -->
+  <Format Puid="fmt/1218" Name="SubRip Subtitle File" PronomMimeTypes="" MimeTypes="application/x-subrip" />
+
+  <!-- Executables. PRONOM splits ELF by width/endianness and Mach-O by width; the type is
+       the same across each family. ELF can't be told apart from a shared library here, so
+       the generic x-executable is used rather than guessing x-sharedlib. -->
+  <Format Puid="fmt/688" Name="Executable and Linkable Format" PronomMimeTypes="" MimeTypes="application/x-executable" />
+  <Format Puid="fmt/689" Name="Executable and Linkable Format" PronomMimeTypes="" MimeTypes="application/x-executable" />
+  <Format Puid="fmt/690" Name="Executable and Linkable Format" PronomMimeTypes="" MimeTypes="application/x-executable" />
+  <Format Puid="fmt/691" Name="Executable and Linkable Format" PronomMimeTypes="" MimeTypes="application/x-executable" />
+  <Format Puid="fmt/692" Name="Mach-O" PronomMimeTypes="" MimeTypes="application/x-mach-binary" />
+  <Format Puid="fmt/693" Name="Mach-O" PronomMimeTypes="" MimeTypes="application/x-mach-binary" />
+
+  <!-- eBooks -->
+  <Format Puid="fmt/396" Name="PocketMobi (Palm Resource) File" PronomMimeTypes="" MimeTypes="application/x-mobipocket-ebook" />
+  <Format Puid="fmt/1937" Name="Amazon Kindle eBook File" PronomMimeTypes="" MimeTypes="application/vnd.amazon.ebook" />
+  <Format Puid="fmt/2106" Name="FictionBook eBook" PronomMimeTypes="" MimeTypes="application/x-fictionbook+xml" />
+
+  <!-- Apple iWork. The generic "iWork Document"/"Template" PUIDs have no single app type
+       and are deliberately left; only the concrete Pages/Numbers/Keynote formats are filled. -->
+  <Format Puid="fmt/646" Name="Apple iWork Keynote" PronomMimeTypes="" MimeTypes="application/vnd.apple.keynote" />
+  <Format Puid="fmt/824" Name="Apple iWork Pages" PronomMimeTypes="" MimeTypes="application/vnd.apple.pages" />
+  <Format Puid="fmt/1439" Name="Apple iWork Pages" PronomMimeTypes="" MimeTypes="application/vnd.apple.pages" />
+  <Format Puid="fmt/825" Name="Apple iWork Numbers" PronomMimeTypes="" MimeTypes="application/vnd.apple.numbers" />
+  <Format Puid="fmt/1440" Name="Apple iWork Numbers" PronomMimeTypes="" MimeTypes="application/vnd.apple.numbers" />
 
   <!-- Applications and databases -->
   <Format Puid="x-fmt/415" Name="Java Class File" PronomMimeTypes="" MimeTypes="application/java-vm" />
@@ -55,4 +91,17 @@
   <Format Puid="fmt/1807" Name="Microsoft Access Encrypted Database File 1.0" PronomMimeTypes="" MimeTypes="application/x-msaccess" />
   <Format Puid="fmt/1808" Name="Microsoft Access Encrypted Database File 1.1" PronomMimeTypes="" MimeTypes="application/x-msaccess" />
   <Format Puid="fmt/1809" Name="Microsoft Access Encrypted Database File 2.0" PronomMimeTypes="" MimeTypes="application/x-msaccess" />
+  <Format Puid="fmt/111" Name="OLE2 Compound Document Format" PronomMimeTypes="" MimeTypes="application/x-ole-storage" />
+  <Format Puid="fmt/984" Name="Binary Property List" PronomMimeTypes="" MimeTypes="application/x-plist" />
+  <Format Puid="x-fmt/8" Name="dBASE Database" PronomMimeTypes="" MimeTypes="application/x-dbf" />
+  <Format Puid="x-fmt/9" Name="dBASE Database" PronomMimeTypes="" MimeTypes="application/x-dbf" />
+  <!-- PRONOM gives only this one dBASE variant a type, and a nonstandard one (application/dbase);
+       align it with its siblings and the freedesktop/Tika convention. -->
+  <Format Puid="x-fmt/10" Name="dBASE Database" PronomMimeTypes="application/dbase" MimeTypes="application/x-dbf"
+          Reason="PRONOM gives x-fmt/10 (dBASE IV) the nonstandard application/dbase while its sibling dBASE PUIDs get none; use application/x-dbf for the whole family, the type freedesktop and Tika use." />
+  <Format Puid="x-fmt/271" Name="dBASE Database" PronomMimeTypes="" MimeTypes="application/x-dbf" />
+  <Format Puid="x-fmt/272" Name="dBASE Database" PronomMimeTypes="" MimeTypes="application/x-dbf" />
+  <!-- PRONOM gives the ANSI PST sibling (x-fmt/248) application/vnd.ms-outlook but leaves
+       the Unicode one below without a type; match the sibling. -->
+  <Format Puid="x-fmt/249" Name="Microsoft Outlook Personal Folders (Unicode)" PronomMimeTypes="" MimeTypes="application/vnd.ms-outlook" />
 </MimeTypeCorrections>

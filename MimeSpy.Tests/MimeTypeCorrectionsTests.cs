@@ -85,6 +85,14 @@ public class MimeTypeCorrectionsTests
     [Theory]
     [InlineData("fmt/199", "video/mp4")]
     [InlineData("fmt/357", "video/3gpp")]
+    // fmt/1828 (XLSX Strict) ships with fmt/1827's (DOCX Strict) wordprocessingml MIME in
+    // PRONOM; the override must restore the spreadsheet type. This is the one shipped
+    // correction that fixes a wrong value rather than filling a missing one.
+    [InlineData("fmt/1828", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")]
+    // A few representative gap-fills: PRONOM gives these no MIME at all.
+    [InlineData("fmt/111", "application/x-ole-storage")]
+    [InlineData("fmt/396", "application/x-mobipocket-ebook")]
+    [InlineData("x-fmt/249", "application/vnd.ms-outlook")]
     public void ShippedCorrections_PutTheConventionalTypeFirst(string puid, string expectedFirst)
     {
         var format = PronomSignatureIndex.FindFormatByPuid(puid);
